@@ -8,19 +8,22 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- IPC **2025.01** edition dataset (`src/IpcLookup/Resources/data/ipc_2025.01.json.gz`, 79,914 rows
+- IPC **2025.01** edition dataset (`src/IPCFind/Resources/data/ipc_2025.01.json.gz`, 79,914 rows
   across sections A–H), embedded next to the 2026.01 dataset and offered in the version drop-down.
   Selecting an edition scopes every search, the result list and the dot-group chain to that edition.
 
 ### Changed
 
-- Repository data policy: only the gzipped datasets (`src/IpcLookup/Resources/data/*.json.gz`, ~3.5 MB)
+- Project identities unified on **IPCFind**: `src/IPCFind/IPCFind.csproj`, `IPCFind.sln`, root
+  namespace `IPCFind`, embedded resource names and the WebView2 user-data folder. Build commands,
+  CI workflows and documentation follow the new paths.
+- Repository data policy: only the gzipped datasets (`src/IPCFind/Resources/data/*.json.gz`, ~3.5 MB)
   are versioned; uncompressed `data/*.json` are build intermediates and stay git-ignored.
 - Brand wordmark updated from the provisional "IPCLens" to **IPCFind** (`docs/logo.png`).
 
 ### Fixed
 
-- CI referenced `IpcLookup.exe`, which the build no longer produces; both workflows now publish and
+- CI referenced `IPCFind.exe`, which the build no longer produces; both workflows now publish and
   attach `IPCFind.exe`.
 - Switching editions with a cached dataset left the edition label and row count in the status bar
   showing the previous edition; both now follow the selected edition every time.

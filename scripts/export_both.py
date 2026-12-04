@@ -12,7 +12,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 PROJ_DATA = r"D:\工作\开发\IPC\ipc-lookup\data"
-RES_DATA = r"D:\工作\开发\IPC\ipc-lookup\src\IpcLookup\Resources\data"
+RES_DATA = r"D:\工作\开发\IPC\ipc-lookup\src\IPCFind\Resources\data"
 CSV_DIR = r"D:\工作\数据\IPC"
 PARTS = "ABCDEFGH"
 VERSIONS = {"2026": "2026.01", "2025": "2025.01"}

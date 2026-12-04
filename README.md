@@ -38,7 +38,7 @@ with current Windows 10 builds; on trimmed systems install the
 Requires the .NET 8 SDK on Windows.
 
 ```powershell
-dotnet publish src/IpcLookup/IpcLookup.csproj -c Release -o dist
+dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 ```
 
 The output `dist/IPCFind.exe` is a self-contained single file (~75 MB, runtime included).
@@ -47,8 +47,8 @@ The output `dist/IPCFind.exe` is a self-contained single file (~75 MB, runtime i
 
 | edition | file (in the repo)                                | rows    |
 |---------|---------------------------------------------------|---------|
-| 2026.01 | `src/IpcLookup/Resources/data/ipc_2026.01.json.gz` | 80,252  |
-| 2025.01 | `src/IpcLookup/Resources/data/ipc_2025.01.json.gz` | 79,914  |
+| 2026.01 | `src/IPCFind/Resources/data/ipc_2026.01.json.gz` | 80,252  |
+| 2025.01 | `src/IPCFind/Resources/data/ipc_2025.01.json.gz` | 79,914  |
 
 Each dataset holds all eight IPC sections (A–H). Example record (uncompressed for readability):
 
@@ -82,7 +82,7 @@ python scripts/export_dataset.py --dsn "host=127.0.0.1 port=5432 dbname=patent u
 
 ```
 ipc-lookup/
-├─ src/IpcLookup/            # WinForms + WebView2 host
+├─ src/IPCFind/            # WinForms + WebView2 host
 │  ├─ Program.cs             # entry point, single-instance guard
 │  ├─ MainForm.cs            # window, virtual https://app.local host
 │  ├─ DatasetStore.cs        # reads embedded gz datasets

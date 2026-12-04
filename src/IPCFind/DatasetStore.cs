@@ -6,10 +6,10 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 
-namespace IpcLookup;
+namespace IPCFind;
 
 /// <summary>
-/// 内嵌数据集：资源名形如 IpcLookup.Resources.data.ipc_2026.01.json.gz
+/// 内嵌数据集：资源名形如 IPCFind.Resources.data.ipc_2026.01.json.gz
 /// 只在首次请求时解压并缓存。
 /// </summary>
 internal sealed class DatasetStore
@@ -22,7 +22,7 @@ internal sealed class DatasetStore
         var asm = Assembly.GetExecutingAssembly();
         foreach (var name in asm.GetManifestResourceNames())
         {
-            // IpcLookup.Resources.data.ipc_2026.01.json.gz  ->  2026.01
+            // IPCFind.Resources.data.ipc_2026.01.json.gz  ->  2026.01
             if (!name.Contains(".Resources.data.ipc_", StringComparison.OrdinalIgnoreCase)) continue;
             var tail = name[(name.LastIndexOf("ipc_", StringComparison.OrdinalIgnoreCase) + 4)..];
             if (tail.EndsWith(".json.gz", StringComparison.OrdinalIgnoreCase))

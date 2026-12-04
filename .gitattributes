@@ -21,4 +21,4 @@
 
 # Keep the embedded dataset from being diffed as text
 data/*.json.gz binary
-src/IpcLookup/Resources/data/*.json.gz binary
+src/IPCFind/Resources/data/*.json.gz binary

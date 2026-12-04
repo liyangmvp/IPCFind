@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace IpcLookup;
+namespace IPCFind;
 
 internal sealed class MainForm : Form
 {
@@ -44,7 +44,7 @@ internal sealed class MainForm : Form
         try
         {
             var stream = typeof(MainForm).Assembly
-                .GetManifestResourceStream("IpcLookup.Resources.web.app.ico");
+                .GetManifestResourceStream("IPCFind.Resources.web.app.ico");
             return stream is null ? null : new Icon(stream);
         }
         catch { return null; }
@@ -132,7 +132,7 @@ internal sealed class MainForm : Form
             }
 
             // 其余按界面静态文件处理
-            var resName = "IpcLookup.Resources.web." + path.Replace('/', '.');
+            var resName = "IPCFind.Resources.web." + path.Replace('/', '.');
             var asm = typeof(MainForm).Assembly;
             using var stream = asm.GetManifestResourceStream(resName);
             if (stream is null)

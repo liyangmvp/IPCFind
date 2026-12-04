@@ -20,7 +20,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Publish
-        run: dotnet publish src/IpcLookup/IpcLookup.csproj -c Release -o dist
+        run: dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 
       - name: Package
         shell: pwsh

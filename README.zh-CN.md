@@ -34,14 +34,14 @@ Windows 桌面端、完全离线的 IPC 分类号检索工具。输入分类号�
 需要 Windows + .NET 8 SDK：
 
 ```powershell
-dotnet publish src/IpcLookup/IpcLookup.csproj -c Release -o dist
+dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 ```
 
 产物 `dist/IPCFind.exe` 为自包含单文件（约 75 MB，含运行时）。
 
 ## 数据格式
 
-仓库内只有 gzip 版 `src/IpcLookup/Resources/data/ipc_2026.01.json.gz`（2025.01 同路径），收录 IPC 2026.01 版 A~H 全部八个部，共 **80,252 条**：
+仓库内只有 gzip 版 `src/IPCFind/Resources/data/ipc_2026.01.json.gz`（2025.01 同路径），收录 IPC 2026.01 版 A~H 全部八个部，共 **80,252 条**：
 
 ```json
 {
@@ -68,7 +68,7 @@ python scripts/export_dataset.py --dsn "host=127.0.0.1 port=5432 dbname=patent u
 
 ```
 ipc-lookup/
-├─ src/IpcLookup/            # WinForms + WebView2 宿主
+├─ src/IPCFind/            # WinForms + WebView2 宿主
 │  ├─ Program.cs             # 入口、单实例互斥
 │  ├─ MainForm.cs            # 窗口与 https://app.local 虚拟资源服务
 │  ├─ DatasetStore.cs        # 读取内嵌 gz 数据集

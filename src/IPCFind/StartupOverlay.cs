@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace IpcLookup;
+namespace IPCFind;
 
 /// <summary>
 /// 启动遮罩。WebView2 从创建到画出第一帧之间会有短暂空白，这里先用品牌图形和
@@ -46,7 +46,7 @@ internal sealed class StartupOverlay : Control
         try
         {
             using var stream = typeof(StartupOverlay).Assembly
-                .GetManifestResourceStream("IpcLookup.Resources.web.brand.png");
+                .GetManifestResourceStream("IPCFind.Resources.web.brand.png");
             if (stream is null) return null;
             using var tmp = Image.FromStream(stream);
             return new Bitmap(tmp);

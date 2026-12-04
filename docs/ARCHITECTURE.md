@@ -25,12 +25,12 @@ WebView2 不能直接 `file://` 加载嵌入式资源，因此界面通过拦截
 
 | 请求 | 响应 |
 |------|------|
-| `https://app.local/index.html`、`style.css`、`app.js`、`app.ico` | 从 `IpcLookup.Resources.web.*` 资源流读取 |
+| `https://app.local/index.html`、`style.css`、`app.js`、`app.ico` | 从 `IPCFind.Resources.web.*` 资源流读取 |
 | `https://app.local/versions` | `["2026.01", …]`，由 `DatasetStore.Versions` 扫描清单资源名得出 |
 | `https://app.local/data/{version}` | 对应版本的 JSON 数据（已解压），404 表示未打包该版本 |
 
 `MainForm` 用 `AddWebResourceRequestedFilter("https://app.local/*", All)` 注册拦截器，
-`CoreWebView2Environment.CreateAsync` 把 WebView2 用户数据放在 `%LOCALAPPDATA%\IpcLookup\WebView2`，
+`CoreWebView2Environment.CreateAsync` 把 WebView2 用户数据放在 `%LOCALAPPDATA%\IPCFind\WebView2`，
 避免污染系统临时目录。
 
 ## Data model

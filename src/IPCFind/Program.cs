@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace IpcLookup;
+namespace IPCFind;
 
 internal static class Program
 {

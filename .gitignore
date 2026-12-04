@@ -5,13 +5,13 @@ dist/
 *.user
 *.suo
 *.pdb
-!src/IpcLookup/Resources/**/*.pdb
+!src/IPCFind/Resources/**/*.pdb
 
 # Datasets: only the gzipped copies embedded into the exe are versioned.
 # The uncompressed JSON is a reproducible build input, regenerate it with scripts/.
 /data/
 *.json
-!src/IpcLookup/Resources/data/*.json.gz
+!src/IPCFind/Resources/data/*.json.gz
 
 # Node / Python tooling
 node_modules/

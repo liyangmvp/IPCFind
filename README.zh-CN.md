@@ -41,13 +41,13 @@ dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 
 ## 数据格式
 
-仓库内只有 gzip 版 `src/IPCFind/Resources/data/ipc_2026.01.json.gz`（2025.01 同路径），收录 IPC 2026.01 版 A~H 全部八个部，共 **80,252 条**：
+仓库内只有 gzip 版 `src/IPCFind/Resources/data/ipc_2026.01.json.gz`（2025.01 同路径），收录 IPC 2026.01 版 A~H 全部八个部，共 **80,107 条**：
 
 ```json
 {
   "schema": "ipc-lookup/1",
   "version": "2026.01",
-  "count": 80252,
+  "count": 80107,
   "records": [
     { "part": "A", "ipc": "A01B3/08", "point": "...", "name": "摆杆步犁[2006.01]" }
   ]
@@ -88,3 +88,4 @@ ipc-lookup/
 ## 许可证
 
 [MIT](LICENSE)
+

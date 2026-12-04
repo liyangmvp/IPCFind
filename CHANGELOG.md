@@ -4,11 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-04
+
+### Fixed
+
+- Records left without a classification symbol during the PDF parse (145 in 2026.01, 113 in 2025.01,
+  e.g. stray guide lines such as `犁`) are dropped from the datasets. Row counts are now 80,107
+  (2026.01) and 79,801 (2025.01), and the result-list total matches the status bar again.
+
 ## [Unreleased]
 
 ### Added
 
-- IPC **2025.01** edition dataset (`src/IPCFind/Resources/data/ipc_2025.01.json.gz`, 79,914 rows
+- IPC **2025.01** edition dataset (`src/IPCFind/Resources/data/ipc_2025.01.json.gz`, 79,801 rows
   across sections A–H), embedded next to the 2026.01 dataset and offered in the version drop-down.
   Selecting an edition scopes every search, the result list and the dot-group chain to that edition.
 
@@ -23,7 +31,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- CI referenced `IPCFind.exe`, which the build no longer produces; both workflows now publish and
+- CI referenced `IpcLookup.exe`, which the build no longer produces; both workflows now publish and
   attach `IPCFind.exe`.
 - Switching editions with a cached dataset left the edition label and row count in the status bar
   showing the previous edition; both now follow the selected edition every time.
@@ -97,4 +105,5 @@ All notable changes to this project are documented here. The format follows
 [1.0.0]: https://github.com/liyangmvp/IPCFind/releases/tag/v1.0.0
 
 [1.0.1]: https://github.com/liyangmvp/IPCFind/releases/tag/v1.0.1
+
 

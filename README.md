@@ -47,8 +47,8 @@ The output `dist/IPCFind.exe` is a self-contained single file (~75 MB, runtime i
 
 | edition | file (in the repo)                                | rows    |
 |---------|---------------------------------------------------|---------|
-| 2026.01 | `src/IPCFind/Resources/data/ipc_2026.01.json.gz` | 80,252  |
-| 2025.01 | `src/IPCFind/Resources/data/ipc_2025.01.json.gz` | 79,914  |
+| 2026.01 | `src/IPCFind/Resources/data/ipc_2026.01.json.gz` | 80,107  |
+| 2025.01 | `src/IPCFind/Resources/data/ipc_2025.01.json.gz` | 79,801  |
 
 Each dataset holds all eight IPC sections (A–H). Example record (uncompressed for readability):
 
@@ -57,7 +57,7 @@ Each dataset holds all eight IPC sections (A–H). Example record (uncompressed 
   "schema": "ipc-lookup/1",
   "version": "2026.01",
   "source": "IPC 2026.01 (WIPO)",
-  "count": 80252,
+  "count": 80107,
   "records": [
     { "part": "A", "ipc": "A01B3/08", "point": "...", "name": "摆杆步犁[2006.01]" }
   ]
@@ -111,3 +111,4 @@ will load an external data file instead. The code itself is MIT licensed.
 ## License
 
 [MIT](LICENSE)
+

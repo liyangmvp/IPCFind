@@ -22,9 +22,10 @@ Type a classification symbol or a Chinese keyword, and the right pane lists the 
 - **Version switch** — the version drop-down scopes the search to a specific IPC edition (2025.01 and
   2026.01 shipped).
 - **Keyboard friendly** — `↑`/`↓` to move, `Esc` to clear, `Ctrl+F` to focus the search box, `F3` too.
-- **No blank boot** — a skeleton screen with the brand mark covers WebView2 start-up and hands over to
-  the page as soon as it is ready.
-- **Remembers window size/position** in `%APPDATA%\IPCFind\window.json`.
+
+Type a concrete symbol and the list narrows to the hits while the chain stays in sync:
+
+![search example](docs/screenshot-search.png)
 
 ## Download
 

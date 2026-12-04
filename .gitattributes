@@ -1,0 +1,24 @@
+# Normalize line endings, keep Windows sources CRLF-friendly
+* text=auto eol=lf
+
+*.cs      text eol=crlf
+*.csproj  text eol=crlf
+*.sln     text eol=crlf
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+*.json    text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.py      text eol=lf
+
+*.png     binary
+*.ico     binary
+*.gz      binary
+*.exe     binary
+
+# Keep the embedded dataset from being diffed as text
+data/*.json.gz binary
+src/IpcLookup/Resources/data/*.json.gz binary

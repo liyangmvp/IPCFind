@@ -1,0 +1,36 @@
+# Build and test outputs
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.pdb
+!src/IpcLookup/Resources/**/*.pdb
+
+# Datasets: only the gzipped copies embedded into the exe are versioned.
+# The uncompressed JSON is a reproducible build input, regenerate it with scripts/.
+/data/
+*.json
+!src/IpcLookup/Resources/data/*.json.gz
+
+# Node / Python tooling
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.sln.bak
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local scratch
+*.local.json
+tmp/

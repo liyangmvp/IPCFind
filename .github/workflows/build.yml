@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore src/IpcLookup/IpcLookup.csproj
+
+      - name: Build
+        run: dotnet build src/IpcLookup/IpcLookup.csproj -c Release --no-restore
+
+      - name: Publish single file
+        run: dotnet publish src/IpcLookup/IpcLookup.csproj -c Release -o dist --no-build
+
+      - name: Show artifact size
+        run: Get-ChildItem dist | Select-Object Name, Length
+        shell: pwsh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IPCFind-win-x64
+          path: dist/IPCFind.exe
+          if-no-files-found: error

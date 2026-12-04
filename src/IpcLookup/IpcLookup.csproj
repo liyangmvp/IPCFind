@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>IPCFind</AssemblyName>
+    <RootNamespace>IpcLookup</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>1.1.0</Version>
+    <Product>IPCFind</Product>
+    <Company>IPC Lookup Contributors</Company>
+    <Description>IPC 分类号查询工具</Description>
+    <PackageId>IPCFind</PackageId>
+    <Authors>liyangmvp</Authors>
+    <PackageProjectUrl>https://github.com/liyangmvp/IPCFind</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/liyangmvp/IPCFind.git</RepositoryUrl>
+    <RepositoryType>git
+    <ApplicationIcon>Resources\web\app.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\web\**\*.*" />
+    <EmbeddedResource Include="Resources\data\*.json.gz" />
+  </ItemGroup>
+
+  <!-- 本程序只用 WebView2 的 WinForms 封装，剔除其 WPF 依赖，避免把整套 WPF 程序集打包进单文件 -->
+  <Target Name="TrimWpfReference" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferencePath Remove="@(ReferencePath)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>
+

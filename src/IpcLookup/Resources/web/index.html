@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPC Lookup</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <img class="logo" src="/brand.png" alt="IPCFind">
+    <span class="title">国际专利分类号查询</span>
+    <div class="spacer"></div>
+    <span class="pill">离线可用</span>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <select id="ver" title="选择 IPC 版本，限定搜索范围"></select>
+    <div class="vdiv"></div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>
+    </svg>
+    <input id="q" autocomplete="off" spellcheck="false"
+           placeholder="输入分类号（A01B1/02、A01B1）或关键词（犁、播种、土壤）">
+  </div>
+  <div class="hint">
+    <span><span class="kbd">↑↓</span> 选择</span>
+    <span><span class="kbd">Enter</span> 查看层级</span>
+    <span><span class="kbd">Esc</span> 清空</span>
+    <span>点号＝层级深度，点越多层级越深</span>
+  </div>
+</div>
+
+<div class="content">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="t">分类号清单</span>
+      <span class="c" id="count">载入中…</span>
+    </div>
+    <ul id="list">
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:190px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:120px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:236px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:164px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:210px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:138px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:186px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:110px"></span></li>
+      <li class="sk-row"><span class="sk-bar" style="width:78px"></span><span class="sk-bar" style="width:222px"></span></li>
+    </ul>
+  </div>
+
+  <aside class="panel">
+    <div class="panel-head"><span class="t">上点组链</span><span class="c" id="dtlvl">—</span></div>
+    <div class="detail" id="detail">
+      <div class="sk-detail">
+        <span class="sk-bar" style="width:176px;height:24px"></span>
+        <span class="sk-bar" style="width:250px;margin-top:14px"></span>
+        <span class="sk-bar" style="width:132px;margin-top:18px;height:16px"></span>
+        <span class="sk-card"></span>
+        <span class="sk-card"></span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer id="footer">正在载入数据集…</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

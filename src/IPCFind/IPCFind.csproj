@@ -9,7 +9,7 @@
     <AssemblyName>IPCFind</AssemblyName>
     <RootNamespace>IPCFind</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>IPCFind</Product>
     <Company>IPC Lookup Contributors</Company>
     <Description>IPC 分类号查询工具</Description>

@@ -1,5 +1,7 @@
 # IPCFind · 国际专利分类号查询
 
+<p align="center"><img src="docs/banner.png" width="100%" alt="IPCFind 宣传图"></p>
+
 <p align="center"><img src="docs/logo.png" width="320" alt="IPCFind logo"></p>
 
 Windows 桌面端、完全离线的 IPC 分类号检索工具。输入分类号或中文关键词，左侧列出匹配的分类号与名称；

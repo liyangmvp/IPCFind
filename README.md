@@ -2,8 +2,6 @@
 
 <p align="center"><img src="docs/banner.png" width="100%" alt="IPCFind banner"></p>
 
-<p align="center"><img src="docs/logo.png" width="320" alt="IPCFind logo"></p>
-
 A Windows desktop, fully **offline** lookup tool for the **International Patent Classification (IPC)**.
 Type a classification symbol or a Chinese keyword, and the right pane lists the full
 **0 点组 → current dot-group** ancestor chain of the selected entry.

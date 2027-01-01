@@ -13,7 +13,7 @@ Windows 桌面端、完全离线的 IPC 分类号检索工具。输入分类号�
 - **单文件**：下载 `IPCFind.exe` 双击即用，无需安装 .NET 运行时。
 - **号码 / 关键词一起搜**：`A01B1/02`、`A01B1`、`犁`、`播种` 都可；号码命中排在名称命中前面。
 - **上点组链**：点中 3 点组，右侧按 0 → 1 → 2 → 3 逐级展示上级；每级都带号码与名称。
-- **版本切换**：顶部下拉框限定搜索版本（当前内置 2026.01 版）。
+- **版本切换**：顶部下拉框限定搜索版本；共内置 15 个版本：2026.01、2025.01，以及 2008.01—2024.01 的历史版本。
 - **键盘操作**：`↑` `↓` 选项，`Esc` 清空，`Ctrl+F` 聚焦搜索框。
 
 输入具体号码时，列表收敛到命中项，右侧同步给出上级链。
@@ -35,11 +35,11 @@ Windows 桌面端、完全离线的 IPC 分类号检索工具。输入分类号�
 dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 ```
 
-产物 `dist/IPCFind.exe` 为自包含单文件（约 75 MB，含运行时）。
+产物 `dist/IPCFind.exe` 为自包含单文件（约 100 MB，含运行时与全部 15 个版本数据）。
 
 ## 数据格式
 
-仓库内只有 gzip 版 `src/IPCFind/Resources/data/ipc_2026.01.json.gz`（2025.01 同路径），收录 IPC 2026.01 版 A~H 全部八个部，共 **80,107 条**：
+仓库内只有 gzip 版 `src/IPCFind/Resources/data/ipc_<版本>.json.gz`，共 15 个版本（2026.01、2025.01 及 2008.01—2024.01 共 13 个历史版本，每版均收录 A~H 八个部）；以 2026.01 为例，共 **80,107 条**：
 
 ```json
 {
@@ -61,6 +61,8 @@ dotnet publish src/IPCFind/IPCFind.csproj -c Release -o dist
 ```powershell
 python scripts/export_dataset.py --dsn "host=127.0.0.1 port=5432 dbname=patent user=postgres password=***" --out data/ipc_2026.01.json
 ```
+
+2008.01—2024.01 历史版本由清洗后的 CSV 转换而来：`python scripts/export_history.py`，输出 `data/ipc_<版本>.json(.gz)` 并复制 gz 到 `src/IPCFind/Resources/data/`。
 
 ## 目录结构
 

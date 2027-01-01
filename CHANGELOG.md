@@ -12,10 +12,15 @@ All notable changes to this project are documented here. The format follows
   e.g. stray guide lines such as `犁`) are dropped from the datasets. Row counts are now 80,107
   (2026.01) and 79,801 (2025.01), and the result-list total matches the status bar again.
 
-## [Unreleased]
+## [1.2.0] - 2027-01-01
 
 ### Added
 
+- Historical IPC editions **2008.01, 2008.04, 2009.01, 2010.01, 2011.01, 2012.01, 2018.01, 2019.01,
+  2020.01, 2021.01, 2022.01, 2023.01 and 2024.01** embedded as `ipc_<edition>.json.gz` next to the
+  existing datasets, so the version drop-down now offers 15 editions (2008.01 – 2026.01). The tables
+  were cleaned (index-fragment rows with duplicate symbols removed), converted with
+  `scripts/export_history.py` and add about 20 MB to the single-file exe (~100 MB in total).
 - IPC **2025.01** edition dataset (`src/IPCFind/Resources/data/ipc_2025.01.json.gz`, 79,801 rows
   across sections A–H), embedded next to the 2026.01 dataset and offered in the version drop-down.
   Selecting an edition scopes every search, the result list and the dot-group chain to that edition.
@@ -31,6 +36,21 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Historical editions (2008.01–2019.01) data cleanup: 42 truncated `/0` symbols (e.g. `H01H35/0`)
+  corrected to `/00` or merged into the existing `/00` entry with titles checked against the source
+  PDFs; several hundred names broken by wrapped lines and parenthetical cross-references (empty
+  names, bare `)`/`）`, or names starting with punctuation or `/`) restored from other editions,
+  range-form rows given their printed “contained in …” note, and one mis-split `B10` entry fixed
+  to `H04B10/25`.
+- **2020.01** edition re-parsed from the source PDFs with the wrapped-symbol layout taken into
+  account: subgroup digits that had wrapped to the next line (8,256 occurrences) are joined back to
+  their symbol, and titles printed on the same line as the symbol are split correctly. Duplicate
+  symbols drop from 2,256 groups to 0, no truncated/invalid symbols remain, and titles polluted
+  by following entries are cleaned; the edition grows from 73,742 to 76,325 rows.
+- **2022.01** section H re-parsed the same way: 145 duplicate groups from wrapped subgroup numbers
+  (e.g. `H01L27/115` + `02` → `H01L27/11502`) are resolved and the dot-group level is taken from
+  the printed dot column; section H grows from 8,822 to 10,025 rows and the edition from 77,133 to
+  78,336 rows.
 - CI referenced `IpcLookup.exe`, which the build no longer produces; both workflows now publish and
   attach `IPCFind.exe`.
 - Switching editions with a cached dataset left the edition label and row count in the status bar
